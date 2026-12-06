@@ -122,6 +122,9 @@ def main():
         choice = input(
             "\n\n    [1] Add entry\n    [2] View entries\n    [3] Delete entry\n"
             "    [4] Wipe\n    [q] exit\n\n\n\n> ")
+        # bail out on anything that is not a menu option
+        if choice not in ("1", "2", "3", "4", "q"):
+            return
 
         if choice == "1":
             add_entry(key)
