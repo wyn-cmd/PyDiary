@@ -138,7 +138,7 @@ def read_entry(root, key, title):
         with open(path, "rb") as f:
             data = f.read()
         return Fernet(key).decrypt(data).decode("utf-8")
-    except (EnvironmentError, InvalidToken):
+    except (EnvironmentError, InvalidToken, UnicodeDecodeError):
         return None
 
 
